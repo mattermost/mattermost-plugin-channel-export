@@ -7,6 +7,31 @@
     "release_notes_url": "https://github.com/mattermost/mattermost-plugin-channel-export/releases/tag/v1.3.0",
     "version": "1.3.0",
     "min_server_version": "5.37.0",
+    "protocol_version": 2,
+    "runtime": "native",
+    "permissions": {
+        "api_scopes": [
+            "bots:write",
+            "channels:read",
+            "channels:write",
+            "commands:write",
+            "config:own",
+            "config:site",
+            "files:write",
+            "kv:own",
+            "permissions:read",
+            "posts:read",
+            "posts:write",
+            "teams:read",
+            "users:read"
+        ],
+        "database_tier": "none"
+    },
+    "hooks": [
+        "OnConfigurationChange",
+        "ExecuteCommand",
+        "ServeHTTP"
+    ],
     "server": {
         "executables": {
             "linux-amd64": "server/dist/plugin-linux-amd64",
