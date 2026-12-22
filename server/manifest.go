@@ -57,7 +57,34 @@ const manifestStr = `
       }
     ],
     "sections": null
-  }
+  },
+  "protocol_version": 2,
+  "runtime": "native",
+  "permissions": {
+    "api_scopes": [
+      "bots:write",
+      "channels:read",
+      "channels:write",
+      "commands:write",
+      "config:own",
+      "config:site",
+      "files:write",
+      "kv:own",
+      "permissions:read",
+      "posts:read",
+      "posts:write",
+      "teams:read",
+      "users:read"
+    ],
+    "declared_command_triggers": [
+      "export"
+    ]
+  },
+  "hooks": [
+    "OnConfigurationChange",
+    "ExecuteCommand",
+    "ServeHTTP"
+  ]
 }
 `
 

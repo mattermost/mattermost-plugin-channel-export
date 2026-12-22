@@ -27,8 +27,7 @@
         ],
         "declared_command_triggers": [
             "export"
-        ],
-        "database_tier": "none"
+        ]
     },
     "hooks": [
         "OnConfigurationChange",
