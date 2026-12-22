@@ -25,6 +25,9 @@
             "teams:read",
             "users:read"
         ],
+        "declared_command_triggers": [
+            "export"
+        ],
         "database_tier": "none"
     },
     "hooks": [

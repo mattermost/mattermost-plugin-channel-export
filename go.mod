@@ -2,13 +2,11 @@ module github.com/mattermost/mattermost-plugin-channel-export
 
 go 1.26.0
 
-replace github.com/mattermost/mattermost/server/platform/services/pluginv2/sdk => ../mattermost/server/platform/services/pluginv2/sdk
-
 require (
 	github.com/golang/mock v1.6.0
 	github.com/gorilla/mux v1.8.1
-	github.com/mattermost/mattermost/server/platform/services/pluginv2/sdk v0.0.0-00010101000000-000000000000
 	github.com/mattermost/mattermost/server/public v0.1.13
+	github.com/mattermost/mattermost/server/public/pluginv2 v0.0.0-20261222010610-378bc314ad7b
 	github.com/pkg/errors v0.9.1
 	github.com/sirupsen/logrus v1.9.3
 	github.com/stretchr/testify v1.11.1
@@ -24,7 +22,7 @@ require (
 	github.com/dyatlov/go-opengraph/opengraph v0.0.0-20220524092352-606d7b1e5f8a // indirect
 	github.com/fatih/color v1.18.0 // indirect
 	github.com/francoispqt/gojay v1.2.13 // indirect
-	github.com/fsnotify/fsnotify v1.9.0 // indirect
+	github.com/fsnotify/fsnotify v1.10.1 // indirect
 	github.com/go-asn1-ber/asn1-ber v1.5.7 // indirect
 	github.com/go-sql-driver/mysql v1.8.1 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
