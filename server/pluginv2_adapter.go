@@ -154,8 +154,6 @@ func (g *compatPluginAPI) GetConfig() *model.Config {
 	cfg.FileSettings.EnableFileAttachments = model.NewPointer(sc.EnableFileAttachments)
 	// sdk.SiteConfig does not carry PrivacySettings.ShowEmailAddress, so hide email addresses.
 	cfg.PrivacySettings.ShowEmailAddress = model.NewPointer(false)
-	// Core always allows viewing archived channels since v11.
-	cfg.TeamSettings.ExperimentalViewArchivedChannels = model.NewPointer(true)
 	return cfg
 }
 
