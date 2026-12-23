@@ -41,6 +41,7 @@ func newChannelExportTestGateway(t *testing.T) *channelExportTestGateway {
 		SiteUrl:               "https://mm.example.com",
 		MaxFileSize:           1048576,
 		EnableFileAttachments: true,
+		ShowEmailAddress:      true,
 	}
 	fg.License = &pb.LicenseResponse{Id: "lic-1", SkuShortName: "enterprise", Licensed: true}
 	fg.ServerVersion = "12.0.0"
@@ -162,7 +163,18 @@ func TestPluginV2_Startup_Command_And_HTTP(t *testing.T) {
 	require.Contains(t, string(csvResp.Body), "alice@example.com")
 	require.GreaterOrEqual(t, gw.hasPermCalls.Load(), int64(1))
 
-	// 4. Graceful shutdown drains via OnShutdown and must not invoke OnDeactivate.
+	// 4. A user who is not an admin sees email addresses because the server shows them.
+	gw.allowSysPerm.Store(false)
+	csvResp, err = cli.ProxyHTTP(context.Background(), &pluginv2.HTTPProxyRequest{
+		Method:   http.MethodGet,
+		Path:     "/api/v1/export",
+		RawQuery: "channel_id=chan-1&format=csv",
+		UserID:   "user-1",
+	})
+	require.NoError(t, err)
+	require.Contains(t, string(csvResp.Body), "alice@example.com")
+
+	// 5. Graceful shutdown drains via OnShutdown and must not invoke OnDeactivate.
 	_, implementsDeactivate := any(adapter).(pluginv2.Deactivator)
 	require.False(t, implementsDeactivate)
 	cancel()
