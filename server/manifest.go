@@ -78,7 +78,11 @@ const manifestStr = `
     ],
     "declared_command_triggers": [
       "export"
-    ]
+    ],
+    "justifications": {
+      "posts:read": "Reads all posts of a channel when a user exports it.",
+      "posts:write": "Sends the finished export to the user in a direct message."
+    }
   },
   "hooks": [
     "OnConfigurationChange",

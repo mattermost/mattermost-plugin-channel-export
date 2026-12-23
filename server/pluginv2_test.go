@@ -118,6 +118,8 @@ func TestPluginV2_Startup_Command_And_HTTP(t *testing.T) {
 	require.NotEmpty(t, gw.CallsFor("EnsureBotUser"))
 	require.NotEmpty(t, gw.CallsFor("RegisterCommand"))
 
+	require.True(t, *adapter.ensureAPI().GetConfig().TeamSettings.ExperimentalViewArchivedChannels)
+
 	cli := pluginv2.NewUDSClient(udsPath)
 	defer func() { _ = cli.Close() }()
 
