@@ -6,7 +6,7 @@ require (
 	github.com/golang/mock v1.6.0
 	github.com/gorilla/mux v1.8.1
 	github.com/mattermost/mattermost/server/public v0.1.13
-	github.com/mattermost/mattermost/server/public/pluginv2 v0.0.0-20261222164109-9ed6e25257d8
+	github.com/mattermost/mattermost/server/public/pluginv2 v0.0.0-20261222215446-f11b0bc1fdbf
 	github.com/pkg/errors v0.9.1
 	github.com/sirupsen/logrus v1.9.3
 	github.com/stretchr/testify v1.11.1
