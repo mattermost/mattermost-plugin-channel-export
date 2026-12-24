@@ -5,8 +5,8 @@ go 1.27.5
 require (
 	github.com/golang/mock v1.6.0
 	github.com/gorilla/mux v1.8.1
-	github.com/mattermost/mattermost/server/public v0.6.2-0.20261223220700-8d5ef3b6ed67
-	github.com/mattermost/mattermost/server/public/pluginv2 v0.0.0-20261223220700-8d5ef3b6ed67
+	github.com/mattermost/mattermost/server/public v0.6.2-0.20261224094038-f65294413a7e
+	github.com/mattermost/mattermost/server/public/pluginv2 v0.0.0-20261224094038-f65294413a7e
 	github.com/pkg/errors v0.9.1
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
