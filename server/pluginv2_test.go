@@ -180,3 +180,17 @@ func TestPluginV2_Startup_Command_And_HTTP(t *testing.T) {
 	cancel()
 	require.NoError(t, <-errCh)
 }
+
+func TestPluginV2_LoadsSettingsWhenOneHasTheWrongType(t *testing.T) {
+	gw := newChannelExportTestGateway(t)
+	gw.SetPluginConfig(map[string]any{"EnableAdminRestrictions": true, "MaxFileSize": -1})
+	adapter := newPluginV2Adapter()
+	adapter.SetRuntime(&pluginv2.Runtime{
+		Gateway: pluginv2.NewInsecureGatewayClient(startChannelExportTestGateway(t, gw)),
+		Logger:  slog.New(slog.NewTextHandler(io.Discard, nil)),
+	})
+
+	require.NoError(t, adapter.OnConfigurationChange(context.Background()))
+	require.True(t, adapter.plugin.getConfiguration().EnableAdminRestrictions)
+	require.Zero(t, adapter.plugin.getConfiguration().MaxFileSize)
+}

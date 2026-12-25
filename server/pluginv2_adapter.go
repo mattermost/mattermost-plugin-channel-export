@@ -6,6 +6,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
 	"os"
@@ -137,7 +138,13 @@ func (g *compatPluginAPI) LoadPluginConfiguration(dest any) error {
 	if err != nil {
 		return err
 	}
-	return json.Unmarshal(raw, dest)
+	// A v1 plugin also starts with the other settings when one has the wrong type.
+	err = json.Unmarshal(raw, dest)
+	if typeErr, ok := errors.AsType[*json.UnmarshalTypeError](err); ok {
+		g.logger.Error("A setting has the wrong type and is ignored", "setting", typeErr.Field, "error", typeErr.Error())
+		return nil
+	}
+	return err
 }
 
 func (g *compatPluginAPI) GetConfig() *model.Config {
